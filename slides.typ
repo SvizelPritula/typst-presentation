@@ -2,12 +2,25 @@
 #show: setup
 
 #slide[
-  = Úvod
-  Můžeme psát text.
-
-  
+  = Jedna
 ][
   ```typ
-  #lorem(50)
+  Jedna.
+  ```
+]
+
+#slide[
+  = Dvě
+][
+  ```typ
+  Dvě.
+  ```
+]
+
+#slide[
+  = Tři
+][
+  ```typ
+  Tři.
   ```
 ]
