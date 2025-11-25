@@ -1,28 +1,176 @@
 #import "lib.typ": setup, slide
+#set text(lang: "cs")
 #show: setup
 
 #slide[
-  = Jedna
+  = Úvod
 
-  #lorem(500)
+  - Všechny pozdravit, představit se.
+  - Zeptat se, kdo o Typstu už slyšel.
+  - Budu používat VS Code extention
+  - Typst akceptuje text, napsat:
+
+  ```
+  Vítejte na Smršti!
+  ```
 ][
   ```typ
-  Jedna.
+  Během této přednášky si ukážeme, jak pracovat s jazykem Typst.
+  Ukážeme si, jak s ním vysázet jednoduchý dokument,
+  jak přizpůsobit jeho vzhled vaším představám,
+  jak během sázení zpracovat data
+  nebo jak nakreslit obrázek pomocí kódu.
   ```
 ]
 
 #slide[
-  = Dvě
+  = Základní formátování
+
+  Nejprve dopředný odkaz, zvětšit stránku.
+
+  Cíl:
+  ```typ
+  = Úvod přednášky
+
+  Vítejte na *Smršti*!
+  Během této přednášky si ukážeme, jak pracovat s jazykem _Typst_.
+  ```
 ][
   ```typ
-  Dvě.
+  #set page("a6", height: auto, margin: 5mm)
+  ```
+][
+  ```typ
+  Úvod přednášky
   ```
 ]
 
 #slide[
-  = Tři
+  = Seznamy
+
+  Napsat:
+  ```typ
+  + Znát počítače
+  ```
 ][
   ```typ
-  Tři.
+  == Prerekvizity
+  ```
+][
+  ```typ
+  + Umět zapnout počítač
+  + Umět používat klávesnici
+  + Znát základy pravopisu
+  ```
+][
+  ```typ
+    - Znát písmena
+    - Znát věty
+    - Znát odstavce
+  ```
+]
+
+#slide[
+  = Kód
+
+  Syntax highlighting v mnoha jazycích.
+  Vložit titulek, napsat #raw("```py").
+][
+  ```py
+  def build_trie(file: IO[str]) -> TrieNode:
+    root = TrieNode(0, None)
+    next_id = 1
+
+    for line in file:
+        line = line.strip().lower()
+        if not line:
+            continue
+
+        node = root
+        for char in line:
+            if char in node.next_nodes:
+                node = node.next_nodes[char]
+            else:
+                new_node = TrieNode(next_id, char)
+                next_id += 1
+                node.next_nodes[char] = new_node
+                node = new_node
+
+        node.is_word_end = True
+
+    return root
+  ```
+]
+
+#slide[
+  = Obrázky
+
+  Napsat:
+  ```typ
+  #image("cats.jpg")
+  #lorem(50)
+  #strike[Text]
+  ```
+][
+  ```typ
+  #image("cats.jpg")
+  ```
+]
+
+#slide[
+  = Základní elementy
+][
+  ```typ
+  ```
+]
+
+#slide[
+  = Kód
+
+  - Druhý mód Typstu
+][
+  ```typ
+  ```
+]
+
+#slide[
+  = Matematika
+][
+  ```typ
+  ```
+]
+
+#slide[
+  = Show, set
+][
+  ```typ
+  ```
+]
+
+#slide[
+  = Layoutové funkce
+][
+  ```typ
+  ```
+]
+
+#slide[
+  = Labely, reference
+][
+  ```typ
+  ```
+]
+
+#slide[
+  = Stav
+][
+  ```typ
+  ```
+]
+
+#slide[
+  = Pluginy
+][
+  ```typ
   ```
 ]

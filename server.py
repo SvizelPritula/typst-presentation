@@ -84,6 +84,11 @@ async def setup_keyboard(app: Sanic):
     listener.start()
 
 
+@app.main_process_start
+async def copy_first(app):
+    copy(app.ctx.slides[0])
+
+
 @app.post("/api/next")
 async def next_slide(request: Request):
     change_slide(request.app, lambda s: s + 1)
