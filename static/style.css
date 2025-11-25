@@ -20,7 +20,7 @@ body {
 
 main {
   display: grid;
-  grid-template-rows: 1fr 15rem;
+  grid-template-rows: 1fr min-content;
 }
 
 .content {
@@ -44,5 +44,6 @@ button {
   border: none;
   padding: 0;
 
-  font-size: 5rem;
+  font-size: 12vmin;
+  padding: 5vmin 0;
 }
