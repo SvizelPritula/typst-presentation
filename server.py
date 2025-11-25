@@ -1,5 +1,5 @@
 from typing import Callable
-from sanic import Sanic, Request, json, empty
+from sanic import Sanic, Request, json, empty, Websocket
 from multiprocessing import Value
 from subprocess import run
 from os import makedirs
@@ -87,3 +87,19 @@ async def prev_slide(request: Request):
 async def index(request: Request):
     slide = request.app.shared_ctx.slide.value
     return json(slide)
+
+
+@app.websocket("/api/live")
+async def feed(request: Request, ws: Websocket):
+    prev_value = None
+
+    while True:
+        value = app.shared_ctx.slide.value
+        if value != prev_value:
+            await ws.send(str(value))
+            prev_value = value
+
+        data = await ws.recv(timeout=1 / 100)
+
+        if data == "ping":
+            await ws.send("pong")
