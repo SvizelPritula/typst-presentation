@@ -6,10 +6,12 @@ from os import makedirs
 from os.path import join
 from json import loads
 from pyperclip import copy
+from pynput.keyboard import Listener, Key, KeyCode
 
 app = Sanic("TypstPaster")
 app.config.SLIDE_SOURCE = "slides.typ"
 app.config.SLIDES_DIR = "slides"
+app.config.NEXT_KEY_VK = 269025201
 
 app.static("/", "static", index="index.html", name="static")
 app.static("/slides/", app.config.SLIDES_DIR, name="slides")
@@ -33,6 +35,7 @@ async def build_images(app: Sanic):
 
 
 @app.before_server_start
+@app.main_process_start
 async def get_slide_metadata(app: Sanic):
     makedirs(app.config.SLIDES_DIR, exist_ok=True)
     result = run(
@@ -69,6 +72,16 @@ def change_slide(app: Sanic, func: Callable[[int], int]):
             return
 
     copy(slides[new_value - 1])
+
+
+@app.main_process_start
+async def setup_keyboard(app: Sanic):
+    def on_press(key: Key | KeyCode | None):
+        if isinstance(key, KeyCode) and key.vk == app.config.NEXT_KEY_VK:
+            change_slide(app, lambda s: s + 1)
+
+    listener = Listener(on_press=on_press)
+    listener.start()
 
 
 @app.post("/api/next")
