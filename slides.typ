@@ -3,6 +3,8 @@
 
 #slide[
   = Jedna
+
+  #lorem(500)
 ][
   ```typ
   Jedna.

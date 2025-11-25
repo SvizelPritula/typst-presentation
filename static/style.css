@@ -1,0 +1,48 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+main {
+  height: 100%;
+}
+
+body {
+  background-color: white;
+  color: black;
+  margin: 0;
+}
+
+main {
+  display: grid;
+  grid-template-rows: 1fr 15rem;
+}
+
+.content {
+  overflow-y: auto;
+}
+
+.content img {
+  width: 100%;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+button {
+  color: inherit;
+  background: #eee;
+  border: none;
+  padding: 0;
+
+  font-size: 5rem;
+}
