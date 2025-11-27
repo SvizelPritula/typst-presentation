@@ -1,4 +1,4 @@
-#import "lib.typ": setup, slide
+#import "lib.typ": example-list, setup, slide
 #set text(lang: "cs")
 #show: setup
 
@@ -103,22 +103,25 @@
 ]
 
 #slide[
-  = Obrázky
+  = Základní elementy
 
-  Napsat:
-  ```typ
-  #image("cats.jpg")
-  #lorem(50)
-  #strike[Text]
-  ```
-][
-  ```typ
-  #image("cats.jpg")
-  ```
+  - Na rozdíl od Markdownu nemáme syntaxi pro cokoliv.
+  - Používáme `#`.
 ]
 
+#example-list(
+  [= Základní elementy],
+  ([```typ #image("cats.jpg")```], [Obrázek, první příklad]),
+  ([```typ #lorem(50)```], [Parametr není text]),
+  ([```typ #square(size: 3em, stroke: purple)```], [Pojmenované parametry]),
+  ([```typ #strike[Přeškrtnutý text.]```], [Obsah jako parametr]),
+  ([```typ #highlight(fill: red)[Zvýrazněný text.]```], [Více druhů parametrů]),
+  ([```typ #emoji.hippo```], [Bez parametrů]),
+  ([```typ #emph[Text kurzívou.]```], [I elementy se syntaxí mají jméno.]),
+)
+
 #slide[
-  = Základní elementy
+  = Layoutové funkce
 ][
   ```typ
   ```
@@ -148,13 +151,6 @@
 ]
 
 #slide[
-  = Layoutové funkce
-][
-  ```typ
-  ```
-]
-
-#slide[
   = Labely, reference
 ][
   ```typ
@@ -162,7 +158,14 @@
 ]
 
 #slide[
-  = Stav
+  = Stav, kontext
+][
+  ```typ
+  ```
+]
+
+#slide[
+  = Layout, measure
 ][
   ```typ
   ```

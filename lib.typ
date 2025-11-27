@@ -5,13 +5,16 @@
 }
 
 #let simple-slide(notes, code) = {
-  let code-block = if code.has("children") { code.children.find(e => e.func() == raw) } else { none }
+  let children = if code.has("children") { code.children } else { (code,) }
+  let code-block = children.find(e => e.func() == raw)
   let raw-code = if code-block != none { code-block.text } else { none }
   [#metadata(raw-code) <slide>]
 
   notes
-  line(length: 100%)
-  code
+  if raw-code != none {
+    line(length: 100%)
+    code
+  }
   pagebreak(weak: true)
 }
 
@@ -21,5 +24,34 @@
 
   for code in codes {
     simple-slide(notes, code)
+  }
+}
+
+#let example-list(title, ..content) = {
+  let examples = content.pos()
+
+  for i in range(examples.len()) {
+    slide(
+      [
+        #title
+
+        #list(..examples
+          .enumerate()
+          .map(
+            ((j, (example, comment))) => {
+              let content = [#example -- #comment]
+
+              if i == j [
+                *#content*
+              ] else [
+                #set text(fill: black.lighten(50%))
+                #set raw(theme: none)
+                #content
+              ]
+            },
+          ))
+      ],
+      examples.at(i).at(0),
+    )
   }
 }

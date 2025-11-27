@@ -11,7 +11,7 @@ from pynput.keyboard import Listener, Key, KeyCode
 app = Sanic("TypstPaster")
 app.config.SLIDE_SOURCE = "slides.typ"
 app.config.SLIDES_DIR = "slides"
-app.config.NEXT_KEY_VK = 269025201
+app.config.NEXT_KEY_VKS = (269025201,)
 
 app.static("/", "static", index="index.html", name="static")
 app.static("/slides/", app.config.SLIDES_DIR, name="slides")
@@ -59,6 +59,11 @@ async def add_state(app: Sanic):
     app.shared_ctx.slide = Value("i", 1)
 
 
+def process_slide(slide: str | None):
+    if slide is not None:
+        copy(slide)
+
+
 def change_slide(app: Sanic, func: Callable[[int], int]):
     shared = app.shared_ctx.slide
     slides = app.ctx.slides
@@ -71,13 +76,13 @@ def change_slide(app: Sanic, func: Callable[[int], int]):
         else:
             return
 
-    copy(slides[new_value - 1])
+    process_slide(slides[new_value - 1])
 
 
 @app.main_process_start
 async def setup_keyboard(app: Sanic):
     def on_press(key: Key | KeyCode | None):
-        if isinstance(key, KeyCode) and key.vk == app.config.NEXT_KEY_VK:
+        if isinstance(key, KeyCode) and key.vk in app.config.NEXT_KEY_VKS:
             change_slide(app, lambda s: s + 1)
 
     listener = Listener(on_press=on_press)
@@ -86,7 +91,7 @@ async def setup_keyboard(app: Sanic):
 
 @app.main_process_start
 async def copy_first(app):
-    copy(app.ctx.slides[0])
+    process_slide(app.ctx.slides[0])
 
 
 @app.post("/api/next")
