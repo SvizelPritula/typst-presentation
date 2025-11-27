@@ -9,8 +9,60 @@
 
   - Všechny pozdravit, představit se.
   - Zeptat se, kdo o Typstu už slyšel.
-  - Budu používat VS Code extention
-  - Typst akceptuje text, napsat:
+][
+  ```typ
+  #set page("a5", flipped: true, margin: 5mm)
+  #set text(lang: "cs")
+
+  #align(center + horizon, image("typst.svg", width: 100%))
+  ```
+]
+
+#example-list(
+  [= Jak sehnat Typst],
+  ([```url https://typst.app/play/```], [Webová aplikace (proprietární)]),
+  ([```sh cargo install typst-cli```], [CLI překladač (Cargo)]),
+  ([```url https://repology.org/project/typst/versions```], [Balíčky (Snap, nix, ...)]),
+  ([```url https://github.com/typst/typst/releases/tag/v0.14.0```], [Binárky z GitHubu]),
+  (
+    [```url https://marketplace.visualstudio.com/items?itemName=myriad-dreamin.tinymist```],
+    [VS Code extention (zabudovaný překladač)],
+  ),
+)
+
+#slide[
+  = Odkazy
+
+  Nechat prostor na stažení dotazy.
+  Já budu používat rozšíření Tinymist.
+][
+  ```typ
+  #import "@preview/tiaoma:0.3.0": qrcode
+  #set page("a5", flipped: true, margin: 5mm)
+  #set text(lang: "cs")
+
+  #let links = (
+    (name: "Webová aplikace", url: "https://typst.app/play/"),
+    (name: "GitHub", url: "https://github.com/typst/typst/"),
+    (name: "Tinymist (VS Code)", url: "https://marketplace.visualstudio.com/items?itemName=myriad-dreamin.tinymist"),
+  )
+
+  #grid(
+    columns: (1fr,) * links.len(),
+    rows: (auto, auto, auto),
+    align: center,
+    gutter: 10mm,
+    ..links.map(l => text(size: 6.5mm, weight: "bold", l.name)),
+    ..links.map(l => qrcode(l.url, width: 100%)),
+    ..links.map(l => text(size: 7mm, underline(l.url))),
+  )
+  ```
+]
+
+#slide[
+  = Text
+
+  Typst akceptuje text, napsat:
 
   ```
   Vítejte na Smršti!
@@ -254,7 +306,7 @@
     columns: (auto, auto),
     gutter: 0.5em,
     [Pole:], [#values],
-    [Prefixový součet:], [#prefix-sum(values)]
+    [Prefixový součet:], [#prefix-sum(values)],
   )
   ```
 ]
@@ -297,12 +349,28 @@
     columns: (auto, auto),
     gutter: 0.5em,
     [Původní pole:], [#values],
-    [Omezené pole:], [#clamp(values)]
+    [Omezené pole:], [#clamp(values)],
   )
   ```
 ][
   ```typc
     [Původní pole:], [#values],
+  ```
+]
+
+#slide[
+  = Lambdy
+][
+  ```typ
+  #let values = (1, 8, 3, 4, 7)
+  #let transformed = values.map(v => v * 10).filter(v => v <= 40)
+
+  #grid(
+    columns: (auto, auto),
+    gutter: 0.5em,
+    [Původní pole:], [#values],
+    [Transformované pole:], [#transformed],
+  )
   ```
 ]
 
@@ -313,13 +381,13 @@
 ]
 
 #slide[
-  = Lambdy
+  = Více souborů
 
   #todo
 ]
 
 #slide[
-  = Více souborů
+  = Data loading
 
   #todo
 ]
@@ -368,12 +436,6 @@
 
 #slide[
   = Pluginy
-
-  #todo
-][]
-
-#slide[
-  = Kde sehnat Typst
 
   #todo
 ][]
