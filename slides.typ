@@ -175,6 +175,16 @@
 #slide[
   = Layoutové funkce
 
+  - `block`
+  - `stack`
+  - `grid` (+ span)
+  - `align`
+  - `place` (+ float)
+  - `box`
+  - `v`, `h`
+  - `repeat`
+  - Praktická ukázka?
+
   #todo
 ][]
 
@@ -315,10 +325,10 @@
   = Purita
 
   - Vkládáme na konec.
-  - `len`
+  - `range`
   - `at`
-  - Funkce jsou čisté
-  - Výsledky se cachují
+  - Funkce jsou čisté.
+  - Výsledky se cachují.
 ][
   ```typ
   #let clamp(values) = {
@@ -334,8 +344,12 @@
 ][
   ```typc
       if values.at(i) > 2 {
-        values.at(i) = 2
+
       }
+  ```
+][
+  ```typc
+        values.at(i) = 2
   ```
 ][
   ```typc
