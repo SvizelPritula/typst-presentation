@@ -1,5 +1,5 @@
 #let setup(doc) = {
-  set page(width: 10cm, height: auto, margin: 5mm)
+  set page(width: 8cm, height: auto, margin: 5mm)
 
   doc
 }
@@ -38,8 +38,13 @@
         #list(..examples
           .enumerate()
           .map(
-            ((j, (example, comment))) => {
-              let content = [#example -- #comment]
+            ((j, array)) => {
+              let content = if array.len() == 2 {
+                let (example, comment) = array
+                [#example -- #comment]
+              } else {
+                array.at(0)
+              }
 
               if i == j [
                 *#content*
@@ -55,3 +60,5 @@
     )
   }
 }
+
+#let todo = text(size: 3em, highlight(fill: red)[TODO])
