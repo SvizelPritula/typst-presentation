@@ -932,6 +932,21 @@
   [```typ #context query(heading)```],
 )
 
+#slide(
+  [= Vstupy a výstupy],
+  [#header],
+  [
+    ```typ
+    #let result = sys.inputs.a + sys.inputs.b
+
+    #result
+    ```
+  ],
+  [```sh typst compile ./document.typ --input a=10 --input b=15```],
+  [```sh typst query ./document.typ --input a=10 --input b=15 "<result>" --one --field value```],
+  [```typ #metadata(result) <result>```],
+)
+
 #slide[
   = Improvizace
 ][#header][
