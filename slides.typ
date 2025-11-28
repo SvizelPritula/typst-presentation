@@ -746,49 +746,174 @@
 ]
 
 #slide[
-  = Data loading
+  = Balíčky
+][#header][
+  ```typ
+  #import "@preview/tiaoma:0.3.0": qrcode
 
-  #todo
+  #qrcode("Smršť")
+  ```
+][
+  ```typ
+  #import "@preview/lilaq:0.5.0" as lq
+
+  #let x = lq.linspace(-10, 10)
+  #lq.diagram(
+    lq.plot(x, x => calc.sin(x) * x),
+  )
+  ```
+][
+  ```typ
+  #import "@preview/wrap-it:0.1.1": wrap-content
+  #set par(justify: true)
+
+  #wrap-content(
+    image("cats.jpg", width: 4cm),
+    lorem(200),
+    align: top + right,
+    column-gutter: 2em,
+  )
+  ```
 ]
 
 #slide[
-  = Balíčky
+  = Data loading
 
   #todo
-][]
+][#header][
+  ```typ
+  #let pid-stop-data = json("stops.json")
+  ```
+][
+  ```typ
+  = Zastávky v PID
+
+  #for stop in pid-stop-data.stopGroups [
+    - #stop.name
+  ]
+  ```
+]
 
 #slide[
   = Matematika
 
-  #todo
-][]
+  - Inline
+  - Block
+][#header][
+  ```typ
+  Spočítáme $1 + 1 = 2$.
+  ```
+][
+  ```typ
+  $
+    24 x + 11 = 17 y^2
+  $
+  ```
+]
 
 #slide[
-  = Labely, reference
+  = Math mode
 
-  #todo
-][]
+  - Napsat `a b`, napsat `gamma`.
+  - Vložit proměnné.
+  - Ukázat alternativní možnosti.
+  - Ukázat zlomky, závorky.
+  - Ukázat subskript, superskript.
+  - Ukázat funkce: `sin`, `sqrt`.
+  - Ukázat vnořené funkce.
+  - VLožit `sumones`.
+  - Ukázat volání funkcí s typovanými parametry s `sumones`.
+  - Ukázat zarovnání.
+][
+  ```typ
+  #let x = 1
+  #let number = 2
+  ```
+][
+  ```typm
+  x = #x \
+  ```
+][
+  ```typm
+  "number" = number \
+  ```
+][
+  ```typ
+  #let sumones(count) = {
+    range(count).map(i => [$1$]).join([$+$])
+  }
+  ```
+]
+
+#slide(
+  [
+    = Labely, reference
+  ],
+  [#header],
+  [```typ #set heading(numbering: "1.")```],
+  [
+    ```typ
+    = Úvod
+
+    = Stať
+
+    = Závěr
+    ```
+  ],
+  [
+    ```typ
+    = Úvod <úvod>
+
+    = Stať <stať>
+
+    = Závěr <závěr>
+    ```
+  ],
+  [```typ Viz @závěr.```],
+  [
+    ```typ
+    #figure(
+      image("cats.jpg", width: 8cm),
+      caption: "Kočky domácí"
+    ) <kočky>
+    ```
+  ],
+  [```typ Jak zachycuje @kočky, tak kočka domácí tráví většinu dne spánkem.```],
+  [```typ #footnote[Latinsky _Felis catus_.]```],
+  [```typ #outline()```],
+)
+
+#slide(
+  [
+    = Čítače
+
+    Jak mohou čítače fungovat, když jsou funkce čisté?
+  ],
+  [#heading],
+  [```typ #set heading(numbering: "1.")```],
+  [```typ #let nadpis = [= Nadpis]```],
+  [```typ #nadpis```],
+)
+
+#slide(
+  [
+    = Stav
+
+    - Zabalit poslední dva řádky do `double-and-show`, párkrát vložit do dokumentu.
+  ],
+  [```typ #let number = state("number", 1)```],
+  [```typ #context number.get()```],
+  [```typ #number.update(2)```],
+  [```typ #context number.get()```],
+  [```typ #number.update(i => i * 2)```],
+  [```typ #context number.get()```],
+  [```typ #let double-and-show = {```],
+)
 
 #slide[
-  = Cetz
-
-  #todo
-][]
-
-#slide[
-  = Stav, kontext
-
-  #todo
-][]
-
-#slide[
-  = Layout, measure
-
-  #todo
-][]
-
-#slide[
-  = Pluginy
-
-  #todo
-][]
+  = Improvizace
+][#header][
+  ```typ
+  #text(size: 4em)[Co vás zajímá?]
+  ```
+]
