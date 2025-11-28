@@ -914,6 +914,17 @@
 )
 
 #slide(
+  [= Footer],
+  [
+    ```typ
+    #set page("a6", height: 5cm, margin: 5mm)
+    #set text(lang: "cs")
+    #set page(footer: align(center)[Jste na stránce #context counter(page).get().at(0)])
+    ```
+  ],
+)
+
+#slide(
   [
     = `query`
 
