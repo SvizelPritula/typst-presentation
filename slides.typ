@@ -2,7 +2,12 @@
 #set text(lang: "cs")
 #show: setup
 
-#let header = [```typ #set page("a6", height: auto, margin: 5mm)```]
+#let header = [
+  ```typ
+  #set page("a6", height: auto, margin: 5mm)
+  #set text(lang: "cs")
+  ```
+]
 
 #slide[
   = Úvod
@@ -166,27 +171,217 @@
   ([```typ #image("cats.jpg")```], [Obrázek, první příklad]),
   ([```typ #lorem(50)```], [Parametr není text]),
   ([```typ #square(size: 3em, stroke: purple)```], [Pojmenované parametry]),
-  ([```typ #strike[Přeškrtnutý text.]```], [Obsah jako parametr]),
+  ([```typ #strike([Přeškrtnutý text.])```], [Obsah v závorkách]),
+  ([```typ #strike[Také přeškrtnutý text.]```], [Obsah jako parametr]),
   ([```typ #highlight(fill: red)[Zvýrazněný text.]```], [Více druhů parametrů]),
   ([```typ #emoji.hippo```], [Bez parametrů]),
+  ([```typ #highlight(strong([Opravdu důležitý text.]))```], [Content v závorkách, skládání bez druhého `#`]),
   ([```typ #emph[Text kurzívou.]```], [I elementy se syntaxí mají jméno.]),
 )
 
+#slide(
+  [
+    = `block`
+
+    - Začínáme s layoutem.
+    - Slouží k oddělení obashu.
+  ],
+  [#header],
+  [
+    ```typ
+    #block()[
+      #lorem(20)
+    ]
+    ```
+  ],
+  [```typc width: 5cm```],
+  [```typc , fill: blue.lighten(20%)```],
+  [```typc , inset: 5mm```],
+  [```typc , radius: 5mm```],
+)
+
+#slide(
+  [
+    = `stack`
+
+    - Úvod do sekce o umísťování obsahu.
+    - Ukážeme cíl.
+    - Nejprve ukážeme dílky, nejsou na jednom řádku.
+    - Pak přidáme `stack`.
+    - Pak nastavíme směr.
+    - Pak dáme posledním dvoum prvkům zarovnání.
+    - Pak vložíme mezery, po řadě `0.5em` a `1fr`.
+    - Pak zabalíme `stack` do dalšího `stack`u.
+    - Čáry splynou, přidáme spacing.
+    - Mezery ve vnitřním `stack`u nahradíme voláním `h`.
+  ],
+  [#header],
+  [```url https://ksp.mff.cuni.cz/z/ulohy/38/ksp38-z2.pdf```],
+  [```typ #text(size: 12pt, emoji.floppy)```],
+  [```typ = #text(size: 12pt)[38-Z2-1 Kontrola vagónů]```],
+  [```typ 8 bodů```],
+  [
+    ```typ
+    #stack(
+      emoji.floppy,
+      [= #text(size: 12pt)[38-Z2-1 Kontrola vagónů]],
+      [8 bodů],
+    )
+    ```
+  ],
+  [```typc dir: ltr,```],
+  [```typc align(bottom)```],
+  [```typc 0.5em,```],
+  [```typc 1fr,```],
+  [
+    ```typ
+    #stack(
+      line(length: 100%),
+      line(length: 100%),
+    ```
+  ],
+  [
+    ```typc
+    ,
+      line(length: 100%),
+      line(length: 100%),
+    )
+    ```
+  ],
+  [```typc spacing: 2pt,```],
+  [```typc 4pt,```],
+)
+
 #slide[
-  = Layoutové funkce
+  = `h`
 
-  - `block`
-  - `stack`
-  - `grid` (+ span)
-  - `align`
-  - `place` (+ float)
-  - `box`
-  - `v`, `h`
-  - `repeat`
-  - Praktická ukázka?
+  Mezi název a cenu postupně napíšeme:
+  - ```typ #h(1cm)```
+  - ```typ #h(1fr)```
+][#header][
+  ```typ
+  = Mlsník
+  Papita   *8 Kč* \
+  Čokoláda *25 Kč* \
+  Popcorn  *13 Kč* \
+  Tyčinky  *13 Kč* \
+  ```
+]
 
-  #todo
-][]
+#slide[
+  = `box`
+
+  - Pokusíme se vložit obrázek do titluku, nefunguje.
+  - Zabalíme do ```typ #box(...)```.
+  - ```typ #h(1fr)``` nahradíme ```typ #box(width: 1fr)```.
+  - Přidáme ```typ [#repeat[.]]```
+  - Přidáme mezeru mezi nadpis a seznam.
+][
+  ```typ
+  #image("template/papita.svg", height: 0.65em)
+  ```
+][
+  ```typ
+  #box(width: 1fr)
+  ```
+][
+  ```typ
+  [#repeat[.]]
+  ```
+][
+  ```typ
+  #v(1cm)
+  ```
+]
+
+#slide(
+  [
+    = `grid`
+
+    - Sázíme ukázkový vstup a výstup.
+    - Stack moc nefunguje.
+    - Použijeme `grid`.
+    - Musíme nastavit `columns`.
+    - Můžeme nastavit `rows`, ukázat zvětšení hlavičky.
+    - Nastavíme `gutter`.
+    - Můžeme zvětšit obsah.
+    - Změnit na `table`, odstranit `gutter`.
+  ],
+  [#header],
+  [
+    ```typ
+    #stack(
+      spacing: 1em,
+      stack(
+        dir: ltr,
+        spacing: 1em,
+        [_Ukázkový vstup_],
+        [_Ukázkový výstup_],
+      ),
+      stack(
+        dir: ltr,
+        spacing: 1em,
+        block(fill: white.darken(20%), inset: 3mm, raw("3\n1 2\n9 11\n3 -5\n")),
+        block(fill: white.darken(20%), inset: 3mm, raw("3\n20\n-2\n")),
+      ),
+    )
+    ```
+  ],
+  [
+    ```typ
+    #grid(
+      [_Ukázkový vstup_], [_Ukázkový výstup_],
+      block(fill: white.darken(20%), inset: 3mm, raw("3\n1 2\n9 11\n3 -5\n")),
+      block(fill: white.darken(20%), inset: 3mm, raw("3\n20\n-2\n")),
+    )
+    ```
+  ],
+  [```typc columns: (1fr, 1fr),```],
+  [```typc rows: (auto, auto),```],
+  [```typc gutter: 1em,```],
+  [```typc width: 100%, ```],
+)
+
+#slide[
+  = Span
+
+  Existuje `grid.cell` podporující `colspan` a `rowspan`.
+][
+  ```typ
+  #grid(
+    columns: (1fr,) * 3,
+    rows: (1cm,) * 3,
+    gutter: 1em,
+    grid.cell()[#block(fill: red, width: 100%, height: 100%)],
+    grid.cell(colspan: 2)[#block(fill: green, width: 100%, height: 100%)],
+    grid.cell(rowspan: 2, colspan: 2)[#block(fill: blue, width: 100%, height: 100%)],
+    grid.cell()[#block(fill: yellow, width: 100%, height: 100%)],
+    grid.cell()[#block(fill: purple, width: 100%, height: 100%)],
+  )
+  ```
+]
+
+#slide(
+  [
+    = `place`
+
+    Umisťujeme:
+    - Do rohu
+    - Na souřadnice
+    - Ke straně s offsetem
+  ],
+  [#header],
+  [
+    ```typ
+    #block(width: 100%, height: 5cm, stroke: black, inset: 1mm)[
+
+    ]
+    ```
+  ],
+  [```typ #place(top + right)[Vpravo nahoře]```],
+  [```typ #place(dx: 1cm, dy: 2cm)[1 cm doprava, 2 cm dolů]```],
+  [```typ #place(center + bottom, dy: -5mm)[5 mm odspodu]```],
+)
 
 #slide[
   = Kód
