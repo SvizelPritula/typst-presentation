@@ -900,6 +900,7 @@
     = Stav
 
     - Zabalit poslední dva řádky do `double-and-show`, párkrát vložit do dokumentu.
+    - Ukázat cestování v čase, jak do budoucnosti, tak do minulosti.
   ],
   [```typ #let number = state("number", 1)```],
   [```typ #context number.get()```],
@@ -908,6 +909,27 @@
   [```typ #number.update(i => i * 2)```],
   [```typ #context number.get()```],
   [```typ #let double-and-show = {```],
+  [```typ <here>```],
+  [```typ #context number.at(<here>)```],
+)
+
+#slide(
+  [
+    = `query`
+
+    - Vložit na více míst.
+  ],
+  [#header],
+  [
+    ```typ
+    = Úvod
+
+    = Stať
+
+    = Závěr
+    ```
+  ],
+  [```typ #context query(heading)```],
 )
 
 #slide[
