@@ -181,6 +181,51 @@
 
 #slide(
   [
+    = `set`
+
+    - Zmazat kód a dál.
+    - Vložit další obsah.
+    - Smazat `, height: auto`, vložit `, columns: 2`.
+  ],
+  [
+    ```typ
+      - #highlight[Umět používat zvýrazňovač]
+
+    == "Latina"
+
+    #lorem(300)
+    ```
+  ],
+  [```typ #set highlight(fill: red)```],
+  [```typ #set list(marker: sym.crossmark)```],
+  [```typ #set heading(numbering: "(1.a)")```],
+  [```typ #set par(justify: true)```],
+  [```typ , columns: 2```],
+)
+
+#slide(
+  [
+    = `show`
+  ],
+  [```typ #show strong: set text(fill: blue)```],
+  [```typ #show heading: underline```],
+)
+
+#slide[
+  = Scope pro `set` a `show`
+][
+  ```typ
+  #[
+    #set text(fill: green)
+    = Zelená sekce
+
+    #lorem(30)
+  ]
+  ```
+]
+
+#slide(
+  [
     = `block`
 
     - Začínáme s layoutem.
@@ -266,7 +311,7 @@
   Popcorn  *13 Kč* \
   Tyčinky  *13 Kč* \
   ```
-]
+][```typ #h(1cm)```][```typ #h(1fr)```]
 
 #slide[
   = `box`
@@ -278,7 +323,7 @@
   - Přidáme mezeru mezi nadpis a seznam.
 ][
   ```typ
-  #image("template/papita.svg", height: 0.65em)
+  #image("papita.svg", height: 0.65em)
   ```
 ][
   ```typ
@@ -584,15 +629,120 @@
 ]
 
 #slide[
-  = Content, spojování
+  = Makra
 
-  #todo
+  - Vložit kód.
+  - Smazat `return`.
+  - Použít návratovou hodnotu `if`.
+][#header][
+  ```typ
+  #let task(name, points, opendata) = {
+    let icon
+    if opendata {
+      icon = emoji.floppy
+    } else {
+      icon = emoji.lightbulb
+    }
+
+    let content = stack(
+      dir: ltr,
+      icon,
+      0.5em,
+      align(bottom)[= #text(size: 12pt)[#name]],
+      1fr,
+      align(bottom)[#points bodů],
+    )
+
+    return stack(
+      spacing: 2pt,
+      line(length: 100%),
+      line(length: 100%),
+      content,
+      4pt,
+      line(length: 100%),
+      line(length: 100%),
+    )
+  }
+  ```
+][
+  ```typ
+  #task("38-Z2-1 Kontrola vagónů", 8, true)
+  #task("38-Z2-2 Dýně", 10, true)
+  #task("38-Z2-3 Písmenková polévka", 12, true)
+  #task("38-Z2-4 Těžká raketa", 14, false)
+  ```
+][
+  ```typc
+  let icon = if opendata {
+    emoji.floppy
+  } else {
+    emoji.lightbulb
+  }
+  ```
 ]
 
 #slide[
-  = Více souborů
+  = Spojování
+][#heading][
+  ```typ
+  #let thanks(to) = {
+    [*Poděkování:* ]
+    [Rád bych poděkoval #to.]
+  }
 
-  #todo
+  #thanks[mé kočce]
+  ```
+][
+  ```typ
+  #let czech-list(values) = {
+    for (i, value) in values.enumerate() {
+      [#value]
+
+      if i < values.len() - 2 {
+        [, ]
+      } else if i == values.len() - 2 {
+        [ a ]
+      }
+    }
+  }
+  ```
+][
+  ```typ
+  #let number-list(count) = {
+    [Prvních #count přirozených čísel je: ]
+
+    let values = range(count).map(i => i + 1)
+    czech-list(values)
+
+    [.]
+  }
+
+  #number-list(10)
+  ```
+]
+
+#slide[
+  = `include`
+
+  - Otevřít `introduction.typ`.
+  - Vložit použití.
+  - Otevřít `lib.typ`.
+  - Vložit `import` a kostru.
+  - Vložit použití.
+  - *Změnit `import` na `import: `.*
+][#header][
+  ```typ #title[Přednáška na Smršti]```
+][
+  ```typ #include "introduction.typ"```
+][
+  ```typ #import "lib.typ"```
+][
+  ```typ
+  == Prerekvizity
+  Musíte umět .
+  ```
+][
+  ```typ #lib.czech-list(("zapnout počítač", "používat klávesnici", "základy pravopisu"))```
 ]
 
 #slide[
@@ -609,12 +759,6 @@
 
 #slide[
   = Matematika
-
-  #todo
-][]
-
-#slide[
-  = Show, set
 
   #todo
 ][]
