@@ -12,7 +12,7 @@
 
   notes
   if raw-code != none {
-    line(length: 100%)
+    context line(start: (0% - page.margin, 0pt), end: (100% + page.margin, 0pt))
     code
   }
   pagebreak(weak: true)

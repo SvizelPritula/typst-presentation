@@ -12,6 +12,7 @@
 #slide[
   = Úvod
 
+  Vložit a ukázat.
   - Všechny pozdravit, představit se.
   - Zeptat se, kdo o Typstu už slyšel.
 ][
@@ -24,11 +25,15 @@
 ]
 
 #example-list(
-  [= Jak sehnat Typst],
+  [
+    = Jak sehnat Typst
+
+    Ukazovat mimo editor.
+  ],
   ([```url https://typst.app/play/```], [Webová aplikace (proprietární)]),
   ([```sh cargo install typst-cli```], [CLI překladač (Cargo)]),
   ([```url https://repology.org/project/typst/versions```], [Balíčky (Snap, nix, ...)]),
-  ([```url https://github.com/typst/typst/releases/tag/v0.14.0```], [Binárky z GitHubu]),
+  ([```url https://github.com/typst/typst/releases/tag/v0.15.1```], [Binárky z GitHubu]),
   (
     [```url https://marketplace.visualstudio.com/items?itemName=myriad-dreamin.tinymist```],
     [VS Code extention (zabudovaný překladač)],
@@ -38,7 +43,7 @@
 #slide[
   = Odkazy
 
-  Nechat prostor na stažení dotazy.
+  Nechat prostor na stažení a dotazy.
   Já budu používat rozšíření Tinymist.
 ][
   ```typ
@@ -778,8 +783,6 @@
 
 #slide[
   = Data loading
-
-  #todo
 ][#header][
   ```typ
   #let pid-stop-data = json("stops.json")
