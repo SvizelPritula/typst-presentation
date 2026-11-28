@@ -1,17 +1,16 @@
-from typing import Callable
-from sanic import Sanic, Request, json, empty, Websocket
+from collections.abc import Callable
+from json import loads
 from multiprocessing import Value
-from subprocess import run
 from os import makedirs
 from os.path import join
-from json import loads
+from subprocess import run
+
 from pyperclip import copy
-from pynput.keyboard import Listener, Key, KeyCode
+from sanic import Request, Sanic, Websocket, empty, json
 
 app = Sanic("TypstPaster")
 app.config.SLIDE_SOURCE = "slides.typ"
 app.config.SLIDES_DIR = "slides"
-app.config.NEXT_KEY_VKS = (269025201,)
 
 app.static("/", "static", index="index.html", name="static")
 app.static("/slides/", app.config.SLIDES_DIR, name="slides")
@@ -77,16 +76,6 @@ def change_slide(app: Sanic, func: Callable[[int], int]):
             return
 
     process_slide(slides[new_value - 1])
-
-
-@app.main_process_start
-async def setup_keyboard(app: Sanic):
-    def on_press(key: Key | KeyCode | None):
-        if isinstance(key, KeyCode) and key.vk in app.config.NEXT_KEY_VKS:
-            change_slide(app, lambda s: s + 1)
-
-    listener = Listener(on_press=on_press)
-    listener.start()
 
 
 @app.main_process_start

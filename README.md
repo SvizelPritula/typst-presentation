@@ -5,6 +5,21 @@ at [Smršť 2025](https://ksp.mff.cuni.cz/akce/smrst/2025/).
 
 Not all notes are finished, some code snippets are missing, malformed or in the wrong order.
 
+## Setup
+
+To run the app, use:
+
+```py
+sanic server:app --host 0.0.0.0
+```
+
+If you want to change the slide using a keyboard shortcut,
+use the OS settings to configure a custom shortcut that runs: 
+
+```sh
+curl -X POST http://localhost:8000/api/next
+```
+
 ## Licensing
 
 The `template/stops.json` file has been provided by ROPID
