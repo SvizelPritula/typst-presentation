@@ -15,6 +15,7 @@
   = Úvod
 
   Vložit a ukázat.
+  - Typst se vyslovuje "Tajpst".
   - Všechny pozdravit, představit se.
   - Zeptat se, kdo o Typstu už slyšel.
 ][
@@ -72,18 +73,32 @@
 ]
 
 // Základní formátování
-// TODO: Zkrátit
 
 #slide[
-  = Text
+  = Základní formátování
 
-  Typst akceptuje text, napsat:
+  Začneme hlavičkou, více později.
+][#header]
 
+#slide[
+  = Základní formátování
+
+  - Typst je na první pohled podobný Markdownu.
+  - Ukázat `*`, `_`, `=`.
+
+  Cíl:
+  ```typ
+  = Úvod přednášky
+
+  Vítejte na *Smršti*!
+  Během této přednášky si ukážeme, jak pracovat s jazykem _Typst_.
   ```
-  Vítejte na Smršti!
-  ```
+  #sym.dots
 ][
   ```typ
+  Úvod přednášky
+
+  Vítejte na Smršti!
   Během této přednášky si ukážeme, jak pracovat s jazykem Typst.
   Ukážeme si, jak s ním vysázet jednoduchý dokument,
   jak přizpůsobit jeho vzhled vaším představám,
@@ -93,90 +108,92 @@
 ]
 
 #slide[
-  = Základní formátování
-
-  Nejprve dopředný odkaz, zvětšit stránku.
-
-  Cíl:
-  ```typ
-  = Úvod přednášky
-
-  Vítejte na *Smršti*!
-  Během této přednášky si ukážeme, jak pracovat s jazykem _Typst_.
-  ```
-][
-  #header
-][
-  ```typ
-  Úvod přednášky
-  ```
-]
-
-#slide[
-  = Seznamy
-
-  Napsat:
-  ```typ
-  + Znát počítače
-  ```
+  = Další syntaktické prvky
 ][
   ```typ
   == Prerekvizity
-  ```
-][
-  ```typ
+
   + Umět zapnout počítač
   + Umět používat klávesnici
   + Znát základy pravopisu
-  ```
-][
-  ```typ
     - Znát písmena
     - Znát věty
     - Znát odstavce
   ```
-]
-
-#slide[
-  = Kód
-
-  Syntax highlighting v mnoha jazycích.
-  Vložit titulek, napsat #raw("```py").
 ][
-  ```py
-  def build_trie(file: IO[str]) -> TrieNode:
-    root = TrieNode(0, None)
-    next_id = 1
+  ````typ
+  == Ukázka kódu
 
-    for line in file:
-        line = line.strip().lower()
-        if not line:
-            continue
+  ```typ
+  #set page("a6", height: auto, margin: 5mm)
+  #set text(lang: "cs")
 
-        node = root
-        for char in line:
-            if char in node.next_nodes:
-                node = node.next_nodes[char]
-            else:
-                new_node = TrieNode(next_id, char)
-                next_id += 1
-                node.next_nodes[char] = new_node
-                node = new_node
-
-        node.is_word_end = True
-
-    return root
+  Vítejte na *Smršti*!
   ```
+
+  ````
 ]
 
 // Elementy
 
 #slide[
-  = Elementy
+  = Elementy - obrázek
 
-  - Na rozdíl od Markdownu nemáme syntaxi pro cokoliv.
-  - Používáme `#`.
+  Na rozdíl od Markdownu nemáme syntaxi pro každou situaci.
+  Ukazujeme na obrázku.
+][
+  ```typ
+  == Logo
+  ```
+][
+  ```typ
+  #image("typst.svg")
+  ```
+][
+  ```typc
+  , width: 7cm
+  ```
 ]
+
+#slide[
+  = Elementy - figure
+
+  Elementy můžeme skládat.
+][
+  ```typ
+  #figure(
+    image("typst.svg", width: 7cm),
+  )
+  ```
+]
+
+#slide[
+  = Elementy - figure
+
+  Ukazujeme, jak předat obsah jako parametr.
+][
+  ```typc
+  caption: [Logo *Typstu*],
+  ```
+]
+
+#slide[
+  = Elementy - inline
+
+  Chceme ukázat syntaktickou zkratku pro předání contentu.
+][
+  ```typ
+  == Důležité informace
+
+  Typst je systém na sázení dokumentů s mocným integrovaným #highlight([skriptovacím jazykem]).
+  ```
+][
+  ```typc
+  (fill: red)
+  ```
+]
+
+// ---
 
 #example-list(
   [= Elementy],
@@ -844,7 +861,7 @@
   - Ukázat subskript, superskript.
   - Ukázat funkce: `sin`, `sqrt`.
   - Ukázat vnořené funkce.
-  - VLožit `sumones`.
+  - Vložit `sumones`.
   - Ukázat volání funkcí s typovanými parametry s `sumones`.
   - Ukázat zarovnání.
 ][
