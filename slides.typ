@@ -77,7 +77,7 @@
 #slide[
   = Základní formátování
 
-  Začneme hlavičkou, více později.
+  Začneme hlavičkou, více o ní později.
 ][#header]
 
 #slide[
@@ -206,19 +206,104 @@
 // Programování
 
 #slide[
-  = Kód
-  
+  = Kód -- úvod
+
   Všechno smažeme.
+
+  Ukážeme si, na co všichni čekají -- jak v Typstu programovat.
 ][#header]
 
+#slide[
+  = Kód -- počáteční kód
+
+  Text, ze kterého budeme vycházet.
+][
+  ```typ
+  = #emoji.floppy 39-3-1 Průměr (14 bodů)
+
+  Kevin na půdě našel dvě čísla $a$ a $b$.
+  Chtěl si je pověsit na zeď ve svém pokoji --
+  jenže po pár pokusech zjistil, že se mu tam vejde jen jedno.
+  Rozhodl se proto, že si na zeď pověsí číslo $c$,
+  které leží přesně uprostřed mezi $a$ a $b$,
+  tedy takové, aby $|a - c| = |b - c|$.
+
+  Toto je praktická open-data úloha.
+  V #underline(link("https://ksp.mff.cuni.cz/h/odevzdavatko/")[odevzdávátku])
+  si necháte vygenerovat vstupy a odevzdáte příslušné výstupy.
+  Záleží jen na vás, jak výstupy vyrobíte.
+  ```
+]
+
+#slide[
+  = Kód -- proměnné
+
+  - Motivace: Kus dokumentu se opakuje.
+  - Do bloku vložíme poslední odstavec.
+][
+  ```typ
+  #let theoretical-info = [
+    
+  ]
+  ```
+][```typ #theoretical-info```]
+
+#slide[
+  = Kód -- proměnné
+
+  - Proměnná nemusí obsahovat jen content.
+][
+  ```typ
+  #let submit-link = "https://ksp.mff.cuni.cz/h/odevzdavatko/"
+  ```
+][```typc submit-link```]
+
+// Todo: Zmínit všechny najednou, možná pole a slovníky zvlášť.
+
 #example-list(
-  [= Proměnné],
-  ([```typ #let event = "Smršť"```],),
-  ([```typ `event` = #event```], [Až na konec]),
-  ([```typ #let year = 2026```],),
-  ([```typ #let event = event + " " + str(year)```],),
-  ([```typ #let event = [*Smršť*]```], [Nahradit první]),
+  [= Typy],
+  ([```typ - #42```],),
+  ([```typ - #3.1415```],),
+  ([```typ - #decimal("3.1415")```],),
+  ([```typ - #"Hello, world!"```],),
+  ([```typ - #true```],),
+  ([```typ - #(1, 2, 3)```],),
+  ([```typ - #(name: "Ben", age: 22)```],),
+  ([```typ - #[*Text*: #lorem(5)]```],),
+  ([```typ - #none```],),
+  ([```typ - #red```],),
+  ([```typ - #5cm```],),
+  ([```typ - #(1cm + 20%)```],),
+  ([```typ - #auto```],),
+  ([```typ - #datetime.today()```],),
+  ([```typ - #regex("[0-9]+(\\.[0-9]+)?")```],),
 )
+
+#slide[
+  = Kód -- Funkce
+][
+  ```typ
+  #let task-header(code, name, points) = [
+    
+  ]
+  ```
+][
+  ```typ
+  = #emoji.floppy #code #name (#points bodů)
+  ```
+][
+  ```typ
+  #task-header("39-3-1", [Průměr], 14)
+  ```
+][
+  ```typ
+  #task-header("39-3-2", [3-SAT], 10)
+  #task-header("39-3-3", [Problém batohu], 12)
+  #task-header("39-3-4", [Postův korespondenční problém], 9)
+  ```
+]
+
+// ---
 
 #example-list(
   [= Inline funkce],
@@ -270,30 +355,7 @@
   ```
 ]
 
-#slide[
-  = Typy
-
-  Nejprve nahradit obsah.
-][#header]
-
-#example-list(
-  [= Typy],
-  ([```typ - #42```],),
-  ([```typ - #3.1415```],),
-  ([```typ - #decimal("3.1415")```],),
-  ([```typ - #"Hello, world!"```],),
-  ([```typ - #true```],),
-  ([```typ - #(1, 2, 3)```],),
-  ([```typ - #(name: "Ben", age: 22)```],),
-  ([```typ - #[*Text*: #lorem(5)]```],),
-  ([```typ - #none```],),
-  ([```typ - #red```],),
-  ([```typ - #5cm```],),
-  ([```typ - #(1cm + 20%)```],),
-  ([```typ - #auto```],),
-  ([```typ - #datetime.today()```],),
-  ([```typ - #regex("[0-9]+(\\.[0-9]+)?")```],),
-)
+// Todo: Napsat najednou
 
 #slide[
   = Seznamy
@@ -407,59 +469,6 @@
 ]
 
 #slide[
-  = Makra
-
-  - Vložit kód.
-  - Smazat `return`.
-  - Použít návratovou hodnotu `if`.
-][#header][
-  ```typ
-  #let task(name, points, opendata) = {
-    let icon
-    if opendata {
-      icon = emoji.floppy
-    } else {
-      icon = emoji.lightbulb
-    }
-
-    let content = stack(
-      dir: ltr,
-      icon,
-      0.5em,
-      align(bottom)[= #text(size: 12pt)[#name]],
-      1fr,
-      align(bottom)[#points bodů],
-    )
-
-    return stack(
-      spacing: 2pt,
-      line(length: 100%),
-      line(length: 100%),
-      content,
-      4pt,
-      line(length: 100%),
-      line(length: 100%),
-    )
-  }
-  ```
-][
-  ```typ
-  #task("38-Z2-1 Kontrola vagónů", 8, true)
-  #task("38-Z2-2 Dýně", 10, true)
-  #task("38-Z2-3 Písmenková polévka", 12, true)
-  #task("38-Z2-4 Těžká raketa", 14, false)
-  ```
-][
-  ```typc
-  let icon = if opendata {
-    emoji.floppy
-  } else {
-    emoji.lightbulb
-  }
-  ```
-]
-
-#slide[
   = Spojování
 ][#heading][
   ```typ
@@ -547,6 +556,7 @@
 ]
 
 // Layout
+// Možná stačí ukázat?
 
 #slide(
   [
@@ -620,6 +630,59 @@
   [```typc spacing: 2pt,```],
   [```typc 4pt,```],
 )
+
+#slide[
+  = Makra
+
+  - Vložit kód.
+  - Smazat `return`.
+  - Použít návratovou hodnotu `if`.
+][#header][
+  ```typ
+  #let task(name, points, opendata) = {
+    let icon
+    if opendata {
+      icon = emoji.floppy
+    } else {
+      icon = emoji.lightbulb
+    }
+
+    let content = stack(
+      dir: ltr,
+      icon,
+      0.5em,
+      align(bottom)[= #text(size: 12pt)[#name]],
+      1fr,
+      align(bottom)[#points bodů],
+    )
+
+    return stack(
+      spacing: 2pt,
+      line(length: 100%),
+      line(length: 100%),
+      content,
+      4pt,
+      line(length: 100%),
+      line(length: 100%),
+    )
+  }
+  ```
+][
+  ```typ
+  #task("38-Z2-1 Kontrola vagónů", 8, true)
+  #task("38-Z2-2 Dýně", 10, true)
+  #task("38-Z2-3 Písmenková polévka", 12, true)
+  #task("38-Z2-4 Těžká raketa", 14, false)
+  ```
+][
+  ```typc
+  let icon = if opendata {
+    emoji.floppy
+  } else {
+    emoji.lightbulb
+  }
+  ```
+]
 
 #slide[
   = `h`
