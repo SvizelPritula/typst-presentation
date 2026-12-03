@@ -137,7 +137,7 @@
 // Elementy
 
 #slide[
-  = Elementy - obrázek
+  = Elementy -- obrázek
 
   Na rozdíl od Markdownu nemáme syntaxi pro každou situaci.
   Ukazujeme na obrázku.
@@ -156,7 +156,7 @@
 ]
 
 #slide[
-  = Elementy - figure
+  = Elementy -- figure
 
   Elementy můžeme skládat.
 ][
@@ -168,7 +168,7 @@
 ]
 
 #slide[
-  = Elementy - figure
+  = Elementy -- figure
 
   Ukazujeme, jak předat obsah jako parametr.
 ][
@@ -178,14 +178,14 @@
 ]
 
 #slide[
-  = Elementy - inline
+  = Elementy -- inline
 
   Chceme ukázat syntaktickou zkratku pro předání contentu.
 ][
   ```typ
   == Důležité informace
 
-  Typst je systém na sázení dokumentů s mocným integrovaným #highlight([skriptovacím jazykem]).
+  *Typst* je systém na sázení dokumentů s mocným integrovaným #highlight([skriptovacím jazykem]).
   ```
 ][
   ```typc
@@ -193,33 +193,29 @@
   ```
 ]
 
-// ---
+#slide[
+  = Elementy -- všechno jsou elementy
 
-#example-list(
-  [= Elementy],
-  ([```typ #image("cats.jpg")```], [Obrázek, první příklad]),
-  ([```typ #lorem(50)```], [Parametr není text]),
-  ([```typ #square(size: 3em, stroke: purple)```], [Pojmenované parametry]),
-  ([```typ #strike([Přeškrtnutý text.])```], [Obsah v závorkách]),
-  ([```typ #strike[Také přeškrtnutý text.]```], [Obsah jako parametr]),
-  ([```typ #highlight(fill: red)[Zvýrazněný text.]```], [Více druhů parametrů]),
-  ([```typ #emoji.hippo```], [Bez parametrů]),
-  ([```typ #highlight(strong([Opravdu důležitý text.]))```], [Content v závorkách, skládání bez druhého `#`]),
-  ([```typ #emph[Text kurzívou.]```], [I elementy se syntaxí mají jméno.]),
-)
+  ```typ #strong[Typst]``` = ```typ *Typst*```.
+][
+  ```typ
+  #strong[Typst]
+  ```
+]
 
 // Programování
 
 #slide[
   = Kód
-  Konečně se podíváme na kód. #emoji.face.smile
+  
+  Všechno smažeme.
 ][#header]
 
 #example-list(
   [= Proměnné],
   ([```typ #let event = "Smršť"```],),
   ([```typ `event` = #event```], [Až na konec]),
-  ([```typ #let year = 2025```],),
+  ([```typ #let year = 2026```],),
   ([```typ #let event = event + " " + str(year)```],),
   ([```typ #let event = [*Smršť*]```], [Nahradit první]),
 )
