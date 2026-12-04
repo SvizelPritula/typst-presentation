@@ -7,6 +7,7 @@ from subprocess import run
 
 from pyperclip import copy
 from sanic import Request, Sanic, Websocket, empty, json
+from sanic.log import logger
 
 app = Sanic("TypstPaster")
 app.config.SLIDE_SOURCE = "slides.typ"
@@ -51,6 +52,7 @@ async def get_slide_metadata(app: Sanic):
         capture_output=True,
     )
     app.ctx.slides = loads(result.stdout)
+    logger.info(f"Loaded {len(app.ctx.slides)} slides")
 
 
 @app.main_process_start
@@ -75,6 +77,7 @@ def change_slide(app: Sanic, func: Callable[[int], int]):
         else:
             return
 
+    logger.info(f"Switched to slide {new_value}")
     process_slide(slides[new_value - 1])
 
 

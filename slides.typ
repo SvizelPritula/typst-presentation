@@ -177,6 +177,8 @@
   ```
 ]
 
+// Todo: Zmínit grid?
+
 #slide[
   = Elementy -- inline
 
@@ -260,27 +262,37 @@
 
 // Todo: Zmínit všechny najednou, možná pole a slovníky zvlášť.
 
-#example-list(
-  [= Typy],
-  ([```typ - #42```],),
-  ([```typ - #3.1415```],),
-  ([```typ - #decimal("3.1415")```],),
-  ([```typ - #"Hello, world!"```],),
-  ([```typ - #true```],),
-  ([```typ - #(1, 2, 3)```],),
-  ([```typ - #(name: "Ben", age: 22)```],),
-  ([```typ - #[*Text*: #lorem(5)]```],),
-  ([```typ - #none```],),
-  ([```typ - #red```],),
-  ([```typ - #5cm```],),
-  ([```typ - #(1cm + 20%)```],),
-  ([```typ - #auto```],),
-  ([```typ - #datetime.today()```],),
-  ([```typ - #regex("[0-9]+(\\.[0-9]+)?")```],),
-)
+#slide[
+  = Kód -- typy
+
+  - Základí typy, co najdeme v každém jazyce
+  - Typy důležité pro sazbu dokumentů
+  - Složené typy - pole, slovník
+
+  Pak smazat.
+][
+  ```typ
+  #42                     // Celé číslo
+  #3.1415                 // Reálné číslo
+  #"Hello, world!"        // Řetězec
+  #true                   // Booleovská hodnota
+  #none                   // Speciální značka
+  ```
+][
+  ```typ
+  #red                    // Barva
+  #5cm                    // Velikost
+  #[*Text*: #lorem(5)]    // Obsah
+  ```
+][
+  ```typ
+  #(1, 2, 3)              // Pole
+  #(name: "Ben", age: 22) // Slovník
+  ```
+]
 
 #slide[
-  = Kód -- Funkce
+  = Kód -- funkce
 ][
   ```typ
   #let task-header(code, name, points) = [
@@ -297,74 +309,66 @@
   ```
 ][
   ```typ
-  #task-header("39-3-2", [3-SAT], 10)
-  #task-header("39-3-3", [Problém batohu], 12)
+  #task-header("39-3-2", [Prefixové součty], 12)
+  #task-header("39-3-3", [3-SAT], 10)
   #task-header("39-3-4", [Postův korespondenční problém], 9)
   ```
 ]
 
-// ---
-
-#example-list(
-  [= Inline funkce],
-  ([```typ #let average(a, b) = (a + b) / 2```],),
-  (
-    [```typ
-    `average(1, 3)` = #average(1, 3) \
-    `average(4, 7)` = #average(4, 7) \
-    ```],
-  ),
-)
-
 #slide[
-  = Funkce s blokem
+  = Kód -- další funkce
 
-  - Zmínit kebab-case
-  - Napsat `{}`
-  - Nahradit vše až na `let d = `...
-  - Zmínit významy `-`
+  - Funkce, co nevrací content. (Asi netřeba zdůrazňovat.)
+  - Funkce s blokem.
+
+  Na konec drobný dopředný odkaz kvůli grid.
+][
+  ```typ #let average(a, b) = (a + b) / 2```
+][
+  ```typ`average(20, 26)` = #average(20, 26)```
 ][
   ```typ
-  #let solve-quadratic(a, b, c) =
+  #let average-example(a, b) = {
+
+  }
   ```
 ][
   ```typc
-    let d = calc.pow(b, 2) - 4 * a * c
-    let x-1 = (-b + calc.sqrt(d)) / (2 * a)
-    let x-2 = (-b - calc.sqrt(d)) / (2 * a)
+    let input = str(a) + " " + str(b)
+    let output = str(average(a, b))
 
-    return (x-1, x-2)
-  ```
-][
-  ```typ
-  `solve-quadratic(1, 0, -2)` = #solve-quadratic(1, 0, -2) \
-  `solve-quadratic(1, 0, 0)` = #solve-quadratic(1, 0, 0) \
-  ```
-][
-  ```typc
-    if d < 0 {
-      return ()
-    } else if d == 0 {
-      return (-b / (2 * a),)
-    } else {
-      let x-1 = (-b + calc.sqrt(d)) / (2 * a)
-      let x-2 = (-b - calc.sqrt(d)) / (2 * a)
-
-      return (x-1, x-2)
-    }
+    return grid(
+      columns: (1fr, 1fr),
+      [
+        _Ukázkový vstup_:
+        #raw(input, block: true)
+      ],
+      [
+        _Ukázkový výstup_:
+        #raw(output, block: true)
+      ],
+    )
   ```
 ]
 
-// Todo: Napsat najednou
+// Todo: Možná někde ukázat tohle?
+// #for (a, b) in ((20, 26), (42, -42), (4, 11)) [
+//   #average-example(a, b)
+// ]
 
 #slide[
-  = Seznamy
+  = Kód - seznamy a control flow
+][
+  ```typ
+  #task-header("39-3-2", [Prefixové součty], 12)
 
-  - Nejprve nahradit obsah.
-  - Deklarace
-  - Iterace
-  - Modifikace
-][#header][
+  Sára si nedávno našla brigádu v Hroší bance.
+  Bude pracovat na částečný úvazek, v různé dny jinak dlouho --
+  v $i$-tý den vydělá $p_i$ hrochdolarů.
+  Zajímalo by jí, kolik hrochdolarů bude mít na konci každého dne.
+  Pomůžete jí?
+  ```
+][
   ```typ
   #let prefix-sum(values) = {
 
@@ -372,7 +376,8 @@
   ```
 ][
   ```typc
-    let result = (0,)
+    let result = ()
+    let cumulative-sum = 0
   ```
 ][
   ```typc
@@ -382,7 +387,8 @@
   ```
 ][
   ```typc
-      result.push(result.last() + value)
+      cumulative-sum += value
+      result.push(cumulative-sum)
   ```
 ][
   ```typc
@@ -395,25 +401,28 @@
   #grid(
     columns: (auto, auto),
     gutter: 0.5em,
-    [Pole:], [#values],
+    [Vstupní pole:], [#values],
     [Prefixový součet:], [#prefix-sum(values)],
   )
   ```
 ]
 
+// ---
+
 #slide[
   = Purita
 
-  - Vkládáme na konec.
-  - `range`
-  - `at`
-  - Funkce jsou čisté.
+  - Nahradíme obsah `prefix-sum`.
+  - Ukážeme alternativní implementaci, co mění pole.
+  - `range`, `len` -- podobné Pythonu.
+  - `at` je super speciální.
+  - Funkce jsou čisté, ukazuje copy on write.
   - Výsledky se cachují.
 ][
-  ```typ
-  #let clamp(values) = {
+  ```typc
+    let cumulative-sum = 0
 
-  }
+    return values
   ```
 ][
   ```typc
@@ -423,28 +432,11 @@
   ```
 ][
   ```typc
-      if values.at(i) > 2 {
-
-      }
+      cumulative-sum += values.at(i)
   ```
 ][
   ```typc
-        values.at(i) = 2
-  ```
-][
-  ```typc
-    return values
-  ```
-][
-  ```typ
-  #let values = (1, 2, 3, 4, 5)
-
-  #grid(
-    columns: (auto, auto),
-    gutter: 0.5em,
-    [Původní pole:], [#values],
-    [Omezené pole:], [#clamp(values)],
-  )
+      values.at(i) = cumulative-sum
   ```
 ][
   ```typc
@@ -815,24 +807,6 @@
   [```typ #place(center + bottom, dy: -5mm)[5 mm odspodu]```],
 )
 
-// Data loading
-
-#slide[
-  = Data loading
-][#header][
-  ```typ
-  #let pid-stop-data = json("stops.json")
-  ```
-][
-  ```typ
-  = Zastávky v PID
-
-  #for stop in pid-stop-data.stopGroups [
-    - #stop.name
-  ]
-  ```
-]
-
 // include
 
 #slide[
@@ -1043,6 +1017,26 @@
   ],
   [```typ #context query(heading)```],
 )
+
+
+
+// Data loading
+
+#slide[
+  = Data loading
+][#header][
+  ```typ
+  #let pid-stop-data = json("stops.json")
+  ```
+][
+  ```typ
+  = Zastávky v PID
+
+  #for stop in pid-stop-data.stopGroups [
+    - #stop.name
+  ]
+  ```
+]
 
 // Vstupy a výstupy
 // TODO: Jen zmínit, že existuje.
