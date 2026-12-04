@@ -205,6 +205,69 @@
   ```
 ]
 
+// Módy
+
+#slide[
+  = Módy
+][
+  ````typ
+  #set page("a6", height: auto, margin: 5mm)
+  #set text(lang: "cs")
+
+  #import "@preview/cetz:0.5.3"
+
+  #align(center, cetz.canvas({
+    import cetz.draw: *
+
+    content((0, 0), name: "markup", align(center)[
+      *Markup mode*
+      ```typ
+      = Přednáška
+
+      Vítejte
+      na *Smršti*!
+      ```
+    ])
+
+
+  }))
+  ````
+][
+  ````typc
+    content((5, 0), name: "code", align(center)[
+      *Code mode*
+      ```typc
+      image(
+        "typst.svg",
+        width: 7cm,
+      )    
+      ```
+    ])
+  ````
+][
+  ````typc
+    line(
+      (to: "markup.east", rel: (0, 0.5)),
+      (to: "code.west", rel: (-0.25, 0.5)),
+      mark: (end: ">", fill: black),
+      stroke: (cap: "round"),
+      name: "to-code",
+    )
+    content((to: "to-code", rel: (0, 0.25)), [`#`])
+  ````
+][
+  ````typc
+    line(
+      (to: "code.west", rel: (-0.25, -0.5)),
+      (to: "markup.east", rel: (0, -0.5)),
+      mark: (end: ">", fill: black),
+      stroke: (cap: "round"),
+      name: "to-markup",
+    )
+    content((to: "to-markup", rel: (0, 0.25)), [`[]`])
+  ````
+]
+
 // Programování
 
 #slide[
@@ -259,8 +322,6 @@
   #let submit-link = "https://ksp.mff.cuni.cz/h/odevzdavatko/"
   ```
 ][```typc submit-link```]
-
-// Todo: Zmínit všechny najednou, možná pole a slovníky zvlášť.
 
 #slide[
   = Kód -- typy
@@ -350,11 +411,6 @@
     )
   ```
 ]
-
-// Todo: Možná někde ukázat tohle?
-// #for (a, b) in ((20, 26), (42, -42), (4, 11)) [
-//   #average-example(a, b)
-// ]
 
 #slide[
   = Kód - seznamy a control flow
@@ -462,7 +518,7 @@
 
 #slide[
   = Spojování
-][#heading][
+][#header][
   ```typ
   #let thanks(to) = {
     [*Poděkování:* ]
@@ -964,7 +1020,7 @@
 
     Jak mohou čítače fungovat, když jsou funkce čisté?
   ],
-  [#heading],
+  [#header],
   [```typ #set heading(numbering: "1.")```],
   [```typ #let nadpis = [= Nadpis]```],
   [```typ #nadpis```],
