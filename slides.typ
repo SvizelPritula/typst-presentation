@@ -371,7 +371,7 @@
 ][
   ```typ
   #task-header("39-3-2", [Prefixové součty], 12)
-  #task-header("39-3-3", [3-SAT], 10)
+  #task-header("39-3-3", [Délky palindromů], 10)
   #task-header("39-3-4", [Postův korespondenční problém], 9)
   ```
 ]
@@ -463,8 +463,6 @@
   ```
 ]
 
-// ---
-
 #slide[
   = Purita
 
@@ -500,59 +498,77 @@
   ```
 ]
 
+// ---
+
 #slide[
   = Lambdy
 ][
   ```typ
-  #let values = (1, 8, 3, 4, 7)
-  #let transformed = values.map(v => v * 10).filter(v => v <= 40)
+  #task-header("39-3-3", [Délky palindromů], 10)
 
-  #grid(
-    columns: (auto, auto),
-    gutter: 0.5em,
-    [Původní pole:], [#values],
-    [Transformované pole:], [#transformed],
-  )
+  Petr si šetří na nový počítač.
+  Aby získal nějaké peníze, rozhodl se, že prodá svoji množinu slov.
+  Kousek od školy našel bazar, který vykupuje palindromy --
+  za palindrom délky $ell$ nabízí $ell$ korun.
+  Kolik korun může Kevin získat?
   ```
+][
+  ```typ
+  _Ukázkový vstup_:
+
+  #let array = ("radar", "hroch", "oko", "nepotopen", "polep")
+  #array
+
+  _Ukázkový výstup_:
+
+  #array
+  ```
+][
+  ```typc .filter(s => s == s.rev())```
+][
+  ```typc .map(s => s.len())```
+][
+  ```typc .sum()```
 ]
 
 #slide[
   = Spojování
 ][#header][
   ```typ
-  #let thanks(to) = {
-    [*Poděkování:* ]
-    [Rád bych poděkoval #to.]
-  }
+  #let explain(words) = {
+    let result = [Máme slova #words.map(emph).join([, ]). ]
+    let total = 0
 
-  #thanks[mé kočce]
-  ```
-][
-  ```typ
-  #let czech-list(values) = {
-    for (i, value) in values.enumerate() {
-      [#value]
-
-      if i < values.len() - 2 {
-        [, ]
-      } else if i == values.len() - 2 {
-        [ a ]
+    for word in words {
+      if word.rev() == word {
+        result += [Slovo _#(word)_ je palindrom, dostaneme za něj tedy *#word.len()* korun. ]
+        total += word.len()
+      } else {
+        result += [Slovo _#(word)_ není palindrom, prodat jej tedy nemůžeme. ]
       }
     }
+
+    result += [Celkem jsme tedy získali *#total* korun.]
+    return result
   }
+
+  #explain(array)
   ```
 ][
-  ```typ
-  #let number-list(count) = {
-    [Prvních #count přirozených čísel je: ]
+  ```typc
+    [Máme slova #words.map(emph).join([, ]). ]
+    let total = 0
 
-    let values = range(count).map(i => i + 1)
-    czech-list(values)
+    for word in words {
+      if word.rev() == word {
+        [Slovo _#(word)_ je palindrom, dostaneme za něj tedy *#word.len()* korun. ]
+        total += word.len()
+      } else {
+        [Slovo _#(word)_ není palindrom, prodat jej tedy nemůžeme. ]
+      }
+    }
 
-    [.]
-  }
-
-  #number-list(10)
+    [Celkem jsme tedy získali *#total* korun.]
   ```
 ]
 
