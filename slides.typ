@@ -1136,28 +1136,25 @@ V této disertační práci jsme se podívali zblízka na kočku domácí.
 ]
 
 // Vstupy a výstupy
-// TODO: Jen zmínit, že existuje.
 
-#slide(
-  [= Vstupy a výstupy],
-  [#header],
-  [
-    ```typ
-    #let result = sys.inputs.a + sys.inputs.b
+#slide[
+  = Vstupy a výstupy
 
-    #result
-    ```
-  ],
-  [```sh typst compile ./document.typ --input a=10 --input b=15```],
-  [```sh typst query ./document.typ --input a=10 --input b=15 "<result>" --one --field value```],
-  [```typ #metadata(result) <result>```],
-)
+  Existuje:
+  - `sys.inputs`
+  - `typst eval`
+  - embedování
+]
 
 // Konec
 
 #slide[
   = Improvizace
 ][#header][
+  ```typ
+  #align(center + horizon, image("typst.svg", width: 100%))
+  ```
+][
   ```typ
   #text(size: 4em)[Co vás zajímá?]
   ```
