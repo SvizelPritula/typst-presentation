@@ -51,24 +51,16 @@
 ][
   ```typ
   #import "@preview/tiaoma:0.3.0": qrcode
-  #set page("a5", flipped: true, margin: 5mm)
+  #set page("a5", flipped: true, margin: 10mm)
   #set text(lang: "cs")
 
-  #let links = (
-    (name: "Webová aplikace", url: "https://typst.app/play/"),
-    (name: "GitHub", url: "https://github.com/typst/typst/"),
-    (name: "Tinymist (VS Code)", url: "https://marketplace.visualstudio.com/items?itemName=myriad-dreamin.tinymist"),
-  )
+  #let url = "https://swart.cz/smrst/typst/"
 
-  #grid(
-    columns: (1fr,) * links.len(),
-    rows: (auto, auto, auto),
-    align: center,
-    gutter: 10mm,
-    ..links.map(l => text(size: 6.5mm, weight: "bold", l.name)),
-    ..links.map(l => qrcode(l.url, width: 100%)),
-    ..links.map(l => text(size: 7mm, underline(l.url))),
-  )
+  #align(center, {
+    qrcode(url, height: 80%)
+
+    text(link(url, raw(url)), size: 12mm)
+  })
   ```
 ]
 
