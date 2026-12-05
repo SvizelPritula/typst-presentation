@@ -169,8 +169,6 @@
   ```
 ]
 
-// Todo: Zmínit grid?
-
 #slide[
   = Elementy -- inline
 
@@ -917,11 +915,11 @@
 ]
 
 // Matematika
-// TODO: Není úplně jasné, kam dát.
 
 #slide[
   = Matematika
 
+  - Speciální mód, přechod `$`.
   - Inline
   - Block
 ][#header][
@@ -939,34 +937,47 @@
 #slide[
   = Math mode
 
-  - Napsat `a b`, napsat `gamma`.
-  - Vložit proměnné.
+  - Napsat `x y z + number`.
   - Ukázat alternativní možnosti.
-  - Ukázat zlomky, závorky.
-  - Ukázat subskript, superskript.
+  - Ukázat `gamma`, `subset`.
   - Ukázat funkce: `sin`, `sqrt`.
   - Ukázat vnořené funkce.
   - Vložit `sumones`.
   - Ukázat volání funkcí s typovanými parametry s `sumones`.
+  - Ukázat zlomky, závorky.
+  - Ukázat subskript, superskript.
   - Ukázat zarovnání.
-][
+][#header][
   ```typ
-  #let x = 1
-  #let number = 2
+  #let x = 42
+  #let number = 1337
+
+  $
+
+  $
   ```
 ][
   ```typm
-  x = #x \
+  x = x \
   ```
 ][
   ```typm
-  "number" = number \
+  number = number \
   ```
 ][
   ```typ
   #let sumones(count) = {
     range(count).map(i => [$1$]).join([$+$])
   }
+  ```
+][
+  ```typm sumones(5)```
+][
+  ```typ
+  $
+    24 x + 11 = 17 y^2 \
+    24 x = 17 y^2 - 11 \
+  $
   ```
 ]
 
