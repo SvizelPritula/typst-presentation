@@ -647,12 +647,15 @@
   [
     ```typ
     #block()[
-      #lorem(20)
+      #emoji.warning
+      Toto je bonusová úloha pro zkušenější řešitele, těžší než ostatní úlohy v této sérii.
+      Nezískáte za ni klasické body, nýbrž dobrý pocit, že jste zdolali něco výjimečného.
+      Kromě toho za správné řešení dostanete speciální odměnu a body se vám započítají do samostatných výsledků KSP-X.
     ]
     ```
   ],
-  [```typc width: 5cm```],
-  [```typc , fill: blue.lighten(20%)```],
+  [```typc width: 7cm```],
+  [```typc , fill: yellow.lighten(20%)```],
   [```typc , inset: 5mm```],
   [```typc , radius: 5mm```],
 )
@@ -673,15 +676,15 @@
     - Mezery ve vnitřním `stack`u nahradíme voláním `h`.
   ],
   [#header],
-  [```url https://ksp.mff.cuni.cz/z/ulohy/38/ksp38-z2.pdf```],
+  [```url https://ksp.mff.cuni.cz/z/ulohy/39/ksp39-z2.pdf```],
   [```typ #text(size: 12pt, emoji.floppy)```],
-  [```typ = #text(size: 12pt)[38-Z2-1 Kontrola vagónů]```],
+  [```typ = #text(size: 12pt)[39-Z2-1 Vikingové šifrují]```],
   [```typ 8 bodů```],
   [
     ```typ
     #stack(
       emoji.floppy,
-      [= #text(size: 12pt)[38-Z2-1 Kontrola vagónů]],
+      [= #text(size: 12pt)[39-Z2-1 Vikingové šifrují]],
       [8 bodů],
     )
     ```
@@ -708,59 +711,6 @@
   [```typc spacing: 2pt,```],
   [```typc 4pt,```],
 )
-
-#slide[
-  = Makra
-
-  - Vložit kód.
-  - Smazat `return`.
-  - Použít návratovou hodnotu `if`.
-][#header][
-  ```typ
-  #let task(name, points, opendata) = {
-    let icon
-    if opendata {
-      icon = emoji.floppy
-    } else {
-      icon = emoji.lightbulb
-    }
-
-    let content = stack(
-      dir: ltr,
-      icon,
-      0.5em,
-      align(bottom)[= #text(size: 12pt)[#name]],
-      1fr,
-      align(bottom)[#points bodů],
-    )
-
-    return stack(
-      spacing: 2pt,
-      line(length: 100%),
-      line(length: 100%),
-      content,
-      4pt,
-      line(length: 100%),
-      line(length: 100%),
-    )
-  }
-  ```
-][
-  ```typ
-  #task("38-Z2-1 Kontrola vagónů", 8, true)
-  #task("38-Z2-2 Dýně", 10, true)
-  #task("38-Z2-3 Písmenková polévka", 12, true)
-  #task("38-Z2-4 Těžká raketa", 14, false)
-  ```
-][
-  ```typc
-  let icon = if opendata {
-    emoji.floppy
-  } else {
-    emoji.lightbulb
-  }
-  ```
-]
 
 #slide[
   = `h`
@@ -792,6 +742,10 @@
   ```
 ][
   ```typ
+  #box(image("papita.svg", height: 0.65em))
+  ```
+][
+  ```typ
   #box(width: 1fr)
   ```
 ][
@@ -817,7 +771,12 @@
     - Můžeme zvětšit obsah.
     - Změnit na `table`, odstranit `gutter`.
   ],
-  [#header],
+  [
+    ```typ
+    #set page("a6", margin: 5mm)
+    #set text(lang: "cs")
+    ```
+  ],
   [
     ```typ
     #stack(
@@ -850,13 +809,20 @@
   [```typc rows: (auto, auto),```],
   [```typc gutter: 1em,```],
   [```typc width: 100%, ```],
+  [
+    ```typc
+    grid.header([_Ukázkový vstup_], [_Ukázkový výstup_]),
+    ```
+  ],
+  [```typc  * 100```],
+  [```typc table```],
 )
 
 #slide[
   = `grid` -- span
 
   Existuje `grid.cell` podporující `colspan` a `rowspan`.
-][
+][#header][
   ```typ
   #grid(
     columns: (1fr,) * 3,
@@ -1141,7 +1107,7 @@ V této disertační práci jsme se podívali zblízka na kočku domácí.
 // Konec
 
 #slide[
-  = Improvizace
+  = Závěr
 ][#header][
   ```typ
   #align(center + horizon, image("typst.svg", width: 100%))
