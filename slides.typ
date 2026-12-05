@@ -498,8 +498,6 @@
   ```
 ]
 
-// ---
-
 #slide[
   = Lambdy
 ][
@@ -533,7 +531,7 @@
 
 #slide[
   = Spojování
-][#header][
+][
   ```typ
   #let explain(words) = {
     let result = [Máme slova #words.map(emph).join([, ]). ]
@@ -574,49 +572,73 @@
 
 // set, show
 
-#slide(
-  [
-    = `set`
+#slide[
+  = Styly -- `set`
 
-    - Zmazat kód a dál.
-    - Vložit další obsah.
-    - Smazat `, height: auto`, vložit `, columns: 2`.
-  ],
-  [
-    ```typ
-      - #highlight[Umět používat zvýrazňovač]
+  - Smazat vše.
+  - Ukážeme nastavování vlastností.
+  - Pak i na implicitních elementech.
+  - Pak ukázat `page`.
+][#header][
+  ```typ
+  = 39-4-1 Zvýrazňovač (9 bodů)
 
-    == "Latina"
+  Kevin si při řešení KSP rád důležité části zadání #highlight[zvýrazňuje],
+  aby si snáze vytvořil přehled o celé úloze.
+  Bohužel mu právě dopsal jeho oblíbený žlutý #highlight[zvýrazňovač].
+  Naštěstí má ale v penále pestrou zásobu zvýrazňovačů různých jiných barev.
+  Zajímalo by ho, která z dostupných #highlight[barev]
+  je nejpodobnější jeho oblíbené žluté.
+  Pomůžete mu?
 
-    #lorem(300)
-    ```
-  ],
-  [```typ #set highlight(fill: red)```],
-  [```typ #set list(marker: sym.crossmark)```],
-  [```typ #set heading(numbering: "(1.a)")```],
-  [```typ #set par(justify: true)```],
-  [```typ , columns: 2```],
-)
+  Toto je teoretická úloha.
+  Není nutné ji programovat,
+  #link("https://ksp.mff.cuni.cz/h/odevzdavatko/")[odevzdává] se
+  pouze slovní popis algoritmu.
+  Více informací #link("https://ksp.mff.cuni.cz/viz/tinfo")[zde].
 
-#slide(
-  [
-    = `show`
-  ],
-  [```typ #show strong: set text(fill: blue)```],
-  [```typ #show heading: underline```],
-)
+  _Formát vstupu_:
+  Na každém řádku najdete #highlight[tři čísla],
+  která po řadě odpovádají obsahu červené, zelené a modré.
+  ```
+][
+  ```typ #set highlight(fill: red.lighten(20%))```
+][
+  ```typ #set par(justify: true)```
+]
 
 #slide[
-  = Scope pro `set` a `show`
+  = Styly -- `show`
+][
+  ```typ #show heading: set text(font: "Noto Sans")```
+][
+  ```typ #show link: underline```
+][
+  ```typ #show heading: it => [#emoji.lightbulb #it.body]```
+]
+
+#slide[
+  = Styly -- Scope
+
+  - Můžeme si vytvořit scope.
+  - Ukázka s `#greeting`, vložíme dovnitř a vně --
+    styly se aplikují dle místa použití, ne deklarace.
 ][
   ```typ
   #[
-    #set text(fill: green)
-    = Zelená sekce
+    #set text(style: "oblique")
 
-    #lorem(30)
+    Toto je teoretická úloha.
+    Není nutné ji programovat,
+    #link("https://ksp.mff.cuni.cz/h/odevzdavatko/")[odevzdává] se
+    pouze slovní popis algoritmu.
+    Více informací #link("https://ksp.mff.cuni.cz/viz/tinfo")[zde].
   ]
   ```
+][
+  ```typ #let greeting = [Zdar KSP!]```
+][
+  ```typ #greeting```
 ]
 
 // Layout
