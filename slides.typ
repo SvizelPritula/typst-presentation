@@ -861,7 +861,7 @@
 )
 
 #slide[
-  = Grid, Span
+  = `grid` -- span
 
   Existuje `grid.cell` podporující `colspan` a `rowspan`.
 ][
@@ -1014,6 +1014,20 @@
 
 // Model
 
+#let cat-document = ```typ
+= Úvod
+
+V této disertační práci se podíváme zblízka na kočku domácí.
+
+= Stať
+
+Kočka domácí je domestikovaná forma kočky plavé.
+
+= Závěr
+
+V této disertační práci jsme se podívali zblízka na kočku domácí.
+```
+
 #slide(
   [
     = Labely, reference
@@ -1021,24 +1035,14 @@
   [#header],
   [```typ #set heading(numbering: "1.")```],
   [
-    ```typ
-    = Úvod
-
-    = Stať
-
-    = Závěr
-    ```
+    #cat-document
   ],
+  [```typ  <úvod>```],
+  [```typ  <stať>```],
+  [```typ  <závěr>```],
   [
-    ```typ
-    = Úvod <úvod>
-
-    = Stať <stať>
-
-    = Závěr <závěr>
-    ```
   ],
-  [```typ Viz @závěr.```],
+  [```typ Viz @stať.```],
   [
     ```typ
     #figure(
@@ -1054,65 +1058,64 @@
 
 #slide(
   [
-    = Čítače
+    = Čítače a makra
 
     Jak mohou čítače fungovat, když jsou funkce čisté?
   ],
-  [#header],
-  [```typ #set heading(numbering: "1.")```],
-  [```typ #let nadpis = [= Nadpis]```],
-  [```typ #nadpis```],
+  [```typ #let attachment = [= Příloha]```],
+  [```typ #attachment```],
 )
 
-#slide(
-  [
-    = Stav
-
-    - Zabalit poslední dva řádky do `double-and-show`, párkrát vložit do dokumentu.
-    - Ukázat cestování v čase, jak do budoucnosti, tak do minulosti.
-  ],
-  [```typ #let number = state("number", 1)```],
-  [```typ #context number.get()```],
-  [```typ #number.update(2)```],
-  [```typ #context number.get()```],
-  [```typ #number.update(i => i * 2)```],
-  [```typ #context number.get()```],
-  [```typ #let double-and-show = {```],
-  [```typ <here>```],
-  [```typ #context number.at(<here>)```],
-)
+#slide[
+  = Stav
+][#header][#cat-document][
+  ```typ #let chapter = state("chapter")```
+][
+  ```typ #chapter.update("Úvod")```
+][
+  ```typ #chapter.update("Stať")```
+][
+  ```typ #chapter.update("Závěr")```
+][
+  ```typ #let chapter = state("chapter")```
+][
+  ```typ Kapitola: *#chapter*```
+][
+  ```typc .get()```
+][
+  ```typc context ```
+][
+  ```typ #let show-chapter = [Kapitola: *#context chapter.get()*]```
+][
+  ```typ #show-chapter```
+][
+  ```typ #let start-intro = chapter.update("Úvod")```
+][
+  ```typ #start-intro```
+][
+  ```typ #chapter.update(name => name + "!")```
+]
 
 #slide(
   [= Footer],
   [
     ```typ
-    #set page("a6", height: 5cm, margin: 5mm)
+    #set page("a6", height: 5cm, margin: 10mm)
     #set text(lang: "cs")
-    #set page(footer: align(center)[Jste na stránce #context counter(page).get().at(0)])
+    #set page(footer: align(center)[
+      Jste na stránce #context counter(page).get().at(0)
+    ])
+
+    #lorem(1000)
     ```
   ],
 )
 
-#slide(
-  [
-    = `query`
-
-    - Vložit na více míst.
-  ],
-  [#header],
-  [
-    ```typ
-    = Úvod
-
-    = Stať
-
-    = Závěr
-    ```
-  ],
-  [```typ #context query(heading)```],
-)
-
-
+#slide[
+  = `query`
+][#header][#cat-document][
+  ```typ #context query(heading)```
+]
 
 // Data loading
 
